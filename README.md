@@ -1,10 +1,11 @@
 # TripKaro — Flight & Hotel Booking
 
-TripKaro is a student-built travel booking application for searching domestic flights and hotels, managing reservations, and handling travel support and administration. The interface follows the supplied **TripKaro HTML design reference**: navy gradient navigation, orange TripKaro wordmark, blue booking actions, light slate surfaces, floating-style cards, and responsive layouts.
+TripKaro is a student-built travel booking application for searching domestic flights and hotels, managing reservations, and handling travel support and administration. The interface follows the supplied **TripKaro HTML design reference**: navy gradient navigation, orange TripKaro wordmark, blue booking actions, light slate surfaces, rounded cards, and responsive layouts.
 
 > **Demo only:** all flights, hotels, inventory, and payments are simulated. Do not enter real personal, banking, UPI, or payment details.
 
 ## Features
+
 - Customer registration, sign-in, sign-out, role-aware admin access, and account deletion
 - Flight search across Indian city routes with date, traveller, airline, stops, price, departure-time, and sorting filters
 - Hotel search with city, dates, rooms, guests, amenities, rating, and price filters
@@ -17,6 +18,7 @@ TripKaro is a student-built travel booking application for searching domestic fl
 - Admin inventory management for flights and hotels, fare/status changes, booking completion, and complaint resolution
 
 ## Tech stack
+
 - Node.js (no external runtime dependencies)
 - Vanilla HTML, CSS, and JavaScript
 - Node HTTP server for local development
@@ -24,27 +26,24 @@ TripKaro is a student-built travel booking application for searching domestic fl
 - JSON-file persistence locally and `/tmp` persistence on Vercel
 
 ## Run locally
+
 Requires Node.js 20 or newer.
 
 ```bash
 npm start
 ```
 
-Open <http://127.0.0.1:8080>.
-
-Run the automated test suite:
-
-```bash
-npm test
-```
+Open <http://127.0.0.1:8080>. Run tests with `npm test`.
 
 ## Demo administrator
+
 - Username: `admin`
 - Password: `admin123`
 
 Set `ADMIN_PASSWORD` in the environment to override the seeded administrator password. Use only demo credentials and test data.
 
 ## Project structure
+
 ```text
 api/index.js       Vercel serverless entry point
 lib/app.js         API routes, sessions, security headers
@@ -61,14 +60,17 @@ vercel.json        Vercel routing and deployment configuration
 ```
 
 ## Deployment
+
 The repository includes `vercel.json` and `api/index.js` for Vercel deployment. Import this repository into Vercel and deploy with the default Node.js settings.
 
-## Important demo limitations
+## Demo limitations
+
 - Payments are simulated; there is no payment gateway integration.
 - Local data is persisted to a JSON file. Sessions are held in memory.
 - On Vercel, writable storage is ephemeral and sessions are instance-local. A production deployment should use a shared database and session store.
 - Flight and hotel inventory is sample data and does not represent live availability or real-world prices.
-- The project is an academic demonstration and is not affiliated with any airline, hotel, or travel company.
+- This is an academic demonstration and is not affiliated with any airline, hotel, or travel company.
 
 ## Security notes
+
 The API uses salted password hashing, `HttpOnly` / `SameSite` session cookies, state-changing request checks, input validation, response security headers, and server-side fare calculations. These safeguards do not turn the demo into a production booking or payment platform.
