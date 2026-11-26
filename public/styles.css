@@ -8,17 +8,22 @@ button.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px
 @media(max-width:850px){.topbar-inner{align-items:flex-start}.brand{margin-bottom:3px}nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}main{padding:24px 15px 48px}}@media(max-width:560px){.demo-strip{font-size:10px}.topbar-inner{padding:10px 13px}.brand-sub{display:none}nav a,nav button{padding:8px 10px;font-size:12px}main{padding:20px 12px 40px}.card{padding:16px}.row{align-items:flex-start}.price{font-size:20px}.actions button{flex:1 1 auto}}@media print{.demo-strip,.topbar,.page-accent,.site-footer,.actions,#toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}}
 
 
-/* Single visual addition: a visible beach backdrop behind the original UI. */
+/* Beach image supplied by the user; preserve the original TripKaro layout. */
 body {
-  background-color: var(--page) !important;
-  background-image:
-    linear-gradient(rgba(238, 242, 247, 0.30), rgba(238, 242, 247, 0.42)),
-    url('/beach-background.webp?v=beach-20261126-hq') !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-size: cover !important;
-  background-attachment: fixed !important;
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(238, 242, 247, 0.08), rgba(238, 242, 247, 0.14)),
+    url('/beach-background.webp?v=beach-user-20261126-v3') center center / cover no-repeat;
 }
 @media (max-width: 700px) {
-  body { background-attachment: scroll !important; }
+  body::before { position: absolute; min-height: 100vh; }
 }
