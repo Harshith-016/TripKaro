@@ -17,11 +17,61 @@ function h(tag, props = {}, ...children) {
   return el;
 }
 
+// Compact inline SVG icon set: consistent stroke weight, colour and sizing without an icon dependency.
+function icon(name, size = 16) {
+  const paths = {
+    plane: ['M3 10.5 21 3l-7.5 18-2.2-7.3L3 10.5Z', 'M11.3 13.7 16 9'],
+    hotel: ['M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16', 'M3 11h18', 'M7 7h2', 'M15 7h2', 'M7 15h2', 'M15 15h2', 'M10 21v-4h4v4'],
+    heart: ['M20.8 8.7c0 5.1-8.8 11.1-8.8 11.1S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z'],
+    bag: ['M5 8h14l1 13H4L5 8Z', 'M9 8V6a3 3 0 0 1 6 0v2'],
+    user: ['M20 21a8 8 0 0 0-16 0', 'M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z'],
+    help: ['M4 5h16v11H8l-4 4V5Z', 'M9.5 9a2.5 2.5 0 1 1 4.4 1.6c-1 .9-1.9 1.2-1.9 2.4', 'M12 16.5h.01'],
+    shield: ['M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z', 'm9 12 2 2 4-4'],
+    login: ['M10 17l5-5-5-5', 'M15 12H3', 'M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6'],
+    logout: ['M14 17l5-5-5-5', 'M19 12H7', 'M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5'],
+    search: ['M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z', 'm21 21-4.4-4.4'],
+    ticket: ['M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3v4Z', 'M13 4v2', 'M13 10v2', 'M13 16v2'],
+    sparkles: ['m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z', 'm19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z'],
+    chart: ['M4 19V5', 'M4 19h17', 'm7 15 4-4 3 2 5-6'],
+    compass: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z', 'm15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z'],
+    calendar: ['M4 5h16v16H4z', 'M8 3v4', 'M16 3v4', 'M4 10h16'],
+    users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M22 21v-2a4 4 0 0 0-3-3.9', 'M16 3.1a4 4 0 0 1 0 7.8'],
+    building: ['M3 21h18', 'M5 21V7l7-4 7 4v14', 'M9 9h.01', 'M15 9h.01', 'M9 13h.01', 'M15 13h.01', 'M10 21v-4h4v4'],
+    arrow: ['M5 12h14', 'm13 6 6 6-6 6'],
+    share: ['M12 16V3', 'm7 8 5-5 5 5', 'M5 13v7h14v-7'],
+    check: ['m5 12 4 4L19 6'],
+    wallet: ['M3 6h18v14H3z', 'M3 6V4h15', 'M16 12h5', 'M17 12h.01'],
+    clock: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z', 'M12 6v6l4 2'],
+  };
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', size); svg.setAttribute('height', size);
+  svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.75');
+  svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
+  (paths[name] || paths.sparkles).forEach((d) => { const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', d); svg.append(path); });
+  return svg;
+}
+
 const money = (n) => `₹${Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 const when = (ms) => new Date(ms).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
 const day = (offset) => new Date(Date.now() + 19800000 + offset * 86400000).toISOString().slice(0, 10);
 const badge = (value) => h('span', { class: `badge ${value}` }, value.replace('_', ' '));
-const button = (label, onclick, cls = '', props = {}) => h('button', { type: 'button', class: `btn ${cls}`, onclick, ...props }, label);
+const actionIcon = (label) => {
+  const text = String(label).toLowerCase();
+  if (/book|pay|reserve/.test(text)) return 'ticket';
+  if (/wish|save/.test(text)) return 'heart';
+  if (/share|copy/.test(text)) return 'share';
+  if (/print|voucher|e-ticket/.test(text)) return 'ticket';
+  if (/sign in|login/.test(text)) return 'login';
+  if (/sign out|logout/.test(text)) return 'logout';
+  if (/search/.test(text)) return 'search';
+  if (/update|save preference/.test(text)) return 'check';
+  return null;
+};
+const button = (label, onclick, cls = '', props = {}) => {
+  const glyph = actionIcon(label);
+  return h('button', { type: 'button', class: `btn ${cls}`, onclick, ...props },
+    glyph ? icon(glyph, 15) : null, h('span', {}, label));
+};
 
 let toastTimer;
 function toast(message, isError) {
@@ -67,10 +117,31 @@ function select(label, name, options, value) {
 }
 const values = (form) => Object.fromEntries(new FormData(form));
 function form(onsubmit, submitLabel, ...children) {
-  return h('form', { class: 'card', onsubmit: run((e) => onsubmit(values(e.target), e.target)) },
-    ...children, h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'btn' }, submitLabel)));
+  const glyph = actionIcon(submitLabel) || 'arrow';
+  return h('form', { class: 'card form-card', onsubmit: run((e) => onsubmit(values(e.target), e.target)) },
+    ...children, h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'btn' }, icon(glyph, 15), h('span', {}, submitLabel))));
 }
-const page = (title, ...children) => view.replaceChildren(h('h1', {}, title), ...children.flat().filter(Boolean));
+function page(title, ...children) {
+  const searchPage = title === 'Search flights' || title === 'Search hotels';
+  const copy = {
+    'Search flights': ['PLAN YOUR NEXT ESCAPE', 'Compare routes, departure times and fares in one place. Your next journey starts here.'],
+    'Search hotels': ['STAYS WORTH THE JOURNEY', 'Explore hand-picked demo stays and find a place that feels like part of the trip.'],
+    'My Trips': ['YOUR TRAVEL SPACE', 'Every booking, ticket and journey update — organised in one calm place.'],
+    'Wishlist': ['SAVED FOR LATER', 'Keep the places and flights you love close at hand.'],
+    'Profile': ['YOUR ACCOUNT', 'Manage traveller details and your preferred demo payment method.'],
+    'Help & Customer Care': ['WE ARE HERE TO HELP', 'Send a request and keep track of your support conversations.'],
+    'Sign in or register': ['WELCOME TO TRIPKARO', 'Sign in to manage bookings, save favourites and keep your journeys together.'],
+    'Checkout': ['ALMOST THERE', 'Review your traveller details and fare summary before confirming your demo booking.'],
+    'Operations dashboard': ['TRIPKARO CONTROL CENTRE', 'A clear, at-a-glance view of travel inventory, customer bookings and service health.'],
+    'Administration': ['TRIPKARO CONTROL CENTRE', 'Manage bookings, inventory and customer support from one workspace.'],
+  };
+  const [eyebrow, subtitle] = copy[title] || ['TRIPKARO · YOUR JOURNEY, SIMPLIFIED', 'Everything you need for a smoother travel experience.'];
+  const heading = h('header', { class: `page-heading${searchPage ? ' search-heading' : ''}` },
+    h('div', { class: 'heading-copy' }, h('div', { class: 'eyebrow' }, icon(searchPage ? (title.includes('flights') ? 'plane' : 'hotel') : 'sparkles', 14), eyebrow),
+      h('h1', {}, title), h('p', { class: 'page-subtitle' }, subtitle)),
+    searchPage ? h('div', { class: 'heading-aside' }, h('span', { class: 'live-dot' }), 'DEMO INVENTORY · INSTANT SEARCH') : null);
+  view.replaceChildren(heading, ...children.flat().filter(Boolean));
+}
 const empty = (text) => h('p', { class: 'card muted' }, text);
 
 function go(route) {
@@ -84,10 +155,11 @@ function drawNav() {
   if (meta.user) links.push(['wishlist', 'Wishlist'], ['trips', 'My Trips'], ['profile', 'Profile']);
   links.push(['help', 'Help']);
   if (meta.user?.role === 'admin') links.push(['admin', 'Admin']);
-  const nodes = links.map(([r, label]) => h('a', { href: `#/${r}`, 'aria-current': r === current ? 'page' : null }, label));
+  const glyphs = { flights: 'plane', hotels: 'hotel', wishlist: 'heart', trips: 'bag', profile: 'user', help: 'help', admin: 'shield' };
+  const nodes = links.map(([r, label]) => h('a', { href: `#/${r}`, 'aria-current': r === current ? 'page' : null }, icon(glyphs[r], 16), h('span', {}, label)));
   nodes.push(meta.user
-    ? h('button', { type: 'button', onclick: run(async () => { await api('logout', {}); meta.user = null; toast('Signed out'); go('flights'); }) }, `Sign out (${meta.user.username})`)
-    : h('a', { href: '#/login' }, 'Sign in'));
+    ? h('button', { type: 'button', onclick: run(async () => { await api('logout', {}); meta.user = null; toast('Signed out'); go('flights'); }) }, icon('logout', 15), h('span', {}, `Sign out · ${meta.user.username}`))
+    : h('a', { href: '#/login' }, icon('login', 15), h('span', {}, 'Sign in')));
   document.getElementById('nav').replaceChildren(...nodes);
 }
 
@@ -120,8 +192,10 @@ function listing(type, item, search) {
     : [h('h3', {}, item.name),
       h('p', {}, `${item.city} · ${'★'.repeat(item.stars)} · rated ${item.rating}`),
       h('p', { class: 'muted' }, `${item.amenities.join(', ')} · ${item.roomsLeft} rooms left`)];
-  return h('article', { class: 'card' },
-    h('div', { class: 'row' }, h('div', {}, ...info),
+  return h('article', { class: `card listing-card ${type}-listing-card` },
+    h('div', { class: 'row' }, h('div', { class: 'listing-info' },
+      h('div', { class: 'listing-type-icon' }, icon(type === 'flight' ? 'plane' : 'hotel', 20)),
+      h('div', {}, ...info)),
       h('div', { class: 'price' }, money(type === 'flight' ? item.fare : item.pricePerNight),
         h('p', { class: 'muted' }, type === 'flight' ? 'per traveller, before taxes' : 'per night, before taxes'))),
     h('div', { class: 'actions' },
@@ -138,10 +212,10 @@ function listing(type, item, search) {
 function flightsView() {
   const p = prefill.flight || {};
   prefill.flight = null;
-  const results = h('section', { 'aria-live': 'polite' });
+  const results = h('section', { 'aria-live': 'polite', class: 'results-section listing-results' });
   const search = form(async (q) => {
     const found = await api(`flights?${new URLSearchParams(q)}`);
-    results.replaceChildren(...(found.length
+    results.replaceChildren(h('div', { class: 'result-heading' }, h('h2', {}, 'Available flights'), h('span', {}, `${found.length} ${found.length === 1 ? 'option' : 'options'} found`)), ...(found.length
       ? found.map((f) => listing('flight', f, { pax: Number(q.travellers) }))
       : [empty('No flights match. Try another date or filter. Routes include Bengaluru to Delhi, Mumbai, Hyderabad and Chennai, Delhi to Mumbai and Kolkata, and Mumbai to Goa.')]));
   }, 'Search flights',
@@ -157,6 +231,7 @@ function flightsView() {
     field('Max price', 'maxPrice', { type: 'number', min: 0 }),
     select('Departs', 'window', [['', 'Any time'], ['morning', 'Before 12:00'], ['afternoon', '12:00-17:00'], ['evening', 'After 17:00']]),
     select('Sort by', 'sort', [['price', 'Price'], ['departure', 'Departure time'], ['duration', 'Duration']])));
+  search.classList.add('search-panel');
   page('Search flights', search, results);
   search.requestSubmit();
 }
@@ -164,13 +239,13 @@ function flightsView() {
 function hotelsView() {
   const p = prefill.hotel || {};
   prefill.hotel = null;
-  const results = h('section', { 'aria-live': 'polite' });
+  const results = h('section', { 'aria-live': 'polite', class: 'results-section listing-results' });
   const search = form(async (q, el) => {
     q.amenities = new FormData(el).getAll('amenity').join(',');
     delete q.amenity;
     const found = await api(`hotels?${new URLSearchParams(q)}`);
     const stay = { checkIn: q.checkIn, checkOut: q.checkOut, rooms: Number(q.rooms), guests: Number(q.guests) };
-    results.replaceChildren(...(found.length ? found.map((x) => listing('hotel', x, stay)) : [empty('No hotels match these filters.')]));
+    results.replaceChildren(h('div', { class: 'result-heading' }, h('h2', {}, 'Featured stays'), h('span', {}, `${found.length} ${found.length === 1 ? 'property' : 'properties'} found`)), ...(found.length ? found.map((x) => listing('hotel', x, stay)) : [empty('No hotels match these filters.')]));
   }, 'Search hotels',
   h('div', { class: 'grid' },
     select('City', 'city', meta.cities, p.city || 'Goa'),
@@ -184,6 +259,7 @@ function hotelsView() {
     select('Stars', 'stars', [['', 'Any'], ['3', '3+'], ['4', '4+'], ['5', '5']]),
     select('Sort by', 'sort', [['rating', 'Rating'], ['price', 'Price']])),
   h('div', { class: 'checks' }, meta.amenities.map((a) => h('label', {}, h('input', { type: 'checkbox', name: 'amenity', value: a }), a))));
+  search.classList.add('search-panel');
   page('Search hotels', search, results);
   search.requestSubmit();
 }
@@ -262,8 +338,6 @@ async function checkoutView() {
     const chosen = mode.querySelector('select').value;
     upi.hidden = chosen !== 'UPI';
     bank.hidden = chosen !== 'NETBANKING';
-    upi.style.display = upi.hidden ? 'none' : '';
-    bank.style.display = bank.hidden ? 'none' : '';
   };
   mode.addEventListener('change', showPayment);
   showPayment();
@@ -456,17 +530,50 @@ async function adminView(data) {
         }), 'danger')));
   });
 
-  page('Administration',
-    h('h2', {}, 'Active bookings'),
+  const openComplaints = d.complaints.filter((c) => c.status === 'OPEN').length;
+  const grossValue = d.bookings.reduce((sum, b) => sum + Number(b.bill?.total || 0), 0);
+  const delayed = d.flights.filter((f) => f.status === 'DELAYED').length;
+  const onTime = d.flights.filter((f) => f.status === 'ON_TIME').length;
+  const metrics = [
+    ['Flights', d.flights.length, 'plane', 'flights'],
+    ['Hotel partners', d.hotels.length, 'building', 'hotels'],
+    ['Active bookings', d.bookings.length, 'ticket', 'bookings'],
+    ['Open requests', openComplaints, 'help', 'support'],
+  ].map(([label, value, glyph, tone]) => h('article', { class: `metric-card ${tone}` },
+    h('div', { class: 'metric-icon' }, icon(glyph, 20)), h('div', {}, h('small', {}, label), h('strong', {}, value))));
+  const overview = h('section', { class: 'admin-dashboard' },
+    h('div', { class: 'admin-hero' },
+      h('div', {}, h('div', { class: 'eyebrow' }, icon('chart', 14), 'LIVE OPERATIONS OVERVIEW'),
+        h('h2', {}, 'Your travel operations, at a glance.'),
+        h('p', {}, 'Monitor inventory, keep bookings moving and stay on top of customer requests — all from one workspace.')),
+      h('span', { class: 'admin-hero-tag' }, h('span', { class: 'live-dot' }), 'ADMIN WORKSPACE')),
+    h('div', { class: 'dashboard-metrics' }, metrics),
+    h('div', { class: 'admin-activity' },
+      h('article', { class: 'card activity-card' }, h('div', { class: 'row' },
+        h('div', {}, h('h3', {}, 'Flight service health'), h('p', { class: 'muted' }, 'Upcoming departures by current status')),
+        badge(delayed ? 'DELAYED' : 'ON_TIME')),
+        h('div', { class: 'status-track' },
+          h('span', { class: 'on-time' }), h('span', { class: 'delayed' }), h('span', { class: 'other' })),
+        h('div', { class: 'status-legend' },
+          h('span', { class: 'on-time' }, h('i'), `${onTime} on time`),
+          h('span', { class: 'delayed' }, h('i'), `${delayed} delayed`),
+          h('span', { class: 'other' }, h('i'), `${Math.max(0, d.flights.length - onTime - delayed)} other`))),
+      h('article', { class: 'card activity-card activity-highlight' },
+        h('p', { class: 'eyebrow' }, 'BOOKING VALUE · ACTIVE'), h('strong', {}, money(grossValue)),
+        h('p', {}, 'Combined value of active reservations currently in the system.'))));
+
+  page('Operations dashboard', overview,
+    h('div', { class: 'admin-section-title' }, h('h2', {}, 'Active bookings'), h('p', {}, `${d.bookings.length} reservations to manage`)),
     d.bookings.length ? d.bookings.map((b) => h('div', { class: 'card row' },
       h('span', {}, `${b.id} · ${b.username} · ${b.title} `, badge(b.status)),
       button('Mark completed', run(() => act({ action: 'complete', id: b.id })), 'alt'))) : empty('No active bookings.'),
-    h('h2', {}, 'Complaints'),
+    h('div', { class: 'admin-section-title' }, h('h2', {}, 'Customer support'), h('p', {}, `${openComplaints} open · ${d.complaints.length - openComplaints} resolved`)),
     d.complaints.length ? d.complaints.map((c) => (c.status === 'OPEN'
       ? form((v) => act({ action: 'resolve', id: c.id, reply: v.reply }), 'Send reply',
         h('h3', {}, `${c.subject} (${c.username})`), h('p', {}, c.message), field('Reply', 'reply', { required: true }))
       : h('div', { class: 'card' }, h('h3', {}, c.subject), badge(c.status), h('p', {}, c.reply)))) : empty('No complaints.'),
-    h('h2', {}, 'Add a flight'),
+    h('div', { class: 'admin-section-title' }, h('h2', {}, 'Inventory controls'), h('p', {}, 'Create and maintain bookable demo inventory')),
+    h('h3', {}, 'Add a flight'),
     form((v) => act({ action: 'addFlight', ...v }), 'Add flight', h('div', { class: 'grid' },
       field('Flight number', 'code', { required: true }), field('Airline', 'airline', { required: true }),
       select('From', 'from', meta.cities, 'Bengaluru'), select('To', 'to', meta.cities, 'Delhi'),
@@ -475,15 +582,15 @@ async function adminView(data) {
       field('Duration (min)', 'duration', { type: 'number', value: 150, required: true }),
       field('Stops', 'stops', { type: 'number', min: 0, max: 3, value: 0 }),
       field('Fare', 'fare', { type: 'number', required: true }))),
-    h('h2', {}, 'Add a hotel'),
+    h('h3', {}, 'Add a hotel'),
     form((v) => act({ action: 'addHotel', ...v }), 'Add hotel', h('div', { class: 'grid' },
       field('Name', 'name', { required: true }), select('City', 'city', meta.cities),
       field('Stars', 'stars', { type: 'number', min: 1, max: 5, value: 3 }),
       field('Nightly tariff', 'pricePerNight', { type: 'number', required: true }),
       field('Rooms', 'roomsLeft', { type: 'number', required: true }),
       field('Amenities (comma separated)', 'amenities', { placeholder: meta.amenities.join(',') }))),
-    h('h2', {}, 'Flights'), picker, h('div', {}, flights),
-    h('h2', {}, 'Hotels'), hotels);
+    h('div', { class: 'admin-section-title' }, h('h2', {}, 'Flight inventory'), h('p', {}, 'Update schedules, fares and service statuses')), picker, h('div', {}, flights),
+    h('div', { class: 'admin-section-title' }, h('h2', {}, 'Hotel inventory'), h('p', {}, 'Adjust nightly tariffs and room availability')), hotels);
 }
 
 // A shared link such as /?flight=ID or /?hotel=ID shows just that listing.
