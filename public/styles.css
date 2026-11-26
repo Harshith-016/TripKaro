@@ -13,7 +13,7 @@ body {
   background-color: var(--page) !important;
   background-image:
     linear-gradient(rgba(238, 242, 247, 0.30), rgba(238, 242, 247, 0.42)),
-    url('/beach-background.webp?v=beach-20261126') !important;
+    url('/beach-background.webp?v=beach-20261126-hq') !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
