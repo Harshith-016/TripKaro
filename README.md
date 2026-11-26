@@ -61,7 +61,9 @@ vercel.json        Vercel routing and deployment configuration
 
 ## Deployment
 
-The repository includes `vercel.json` and `api/index.js` for Vercel deployment. Import this repository into Vercel and deploy with the default Node.js settings.
+**Live production demo:** https://tripkaro-three.vercel.app
+
+The application is deployed on Vercel using `vercel.json` and `api/index.js`. This deployment was created from the source files committed to this repository. Git-based automatic deployments are not connected yet; connect GitHub in Vercel and link this repository to enable automatic deployments on future pushes.
 
 ## Demo limitations
 
