@@ -4,10 +4,11 @@
   "private": true,
   "description": "TripKaro flight and hotel booking application with trip tracking and administration",
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test tests/travel.test.js"
+    "start": "npm run build && node server.js",
+    "test": "node --test tests/travel.test.js",
+    "build": "node build.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": "20.x"
   }
 }
