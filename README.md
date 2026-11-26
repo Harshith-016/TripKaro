@@ -63,7 +63,7 @@ vercel.json        Vercel routing and deployment configuration
 
 **Live demo:** https://tripkaro-three.vercel.app
 
-The original TripKaro interface has been restored, with only a tropical beach background image added behind the existing page content.
+The original TripKaro interface has been restored. The only visual addition is a tropical beach background behind the existing page content.
 
 ## Demo limitations
 

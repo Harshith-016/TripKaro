@@ -8,6 +8,6 @@
     "test": "node --test tests/travel.test.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": "26.x"
   }
 }
