@@ -25,7 +25,7 @@ TripKaro is a student-built travel booking application for searching domestic fl
 - JSON-file persistence locally and `/tmp` persistence on Vercel
 
 ## Run locally
-Requires Node.js 20 or newer.
+Requires Node.js 26.x for the current Vercel build runtime.
 
 ```bash
 npm start
@@ -69,7 +69,7 @@ vercel.json        Vercel routing and deployment configuration
 
 **Live production demo:** https://tripkaro-three.vercel.app
 
-The repository includes `vercel.json`, `api/index.js`, and a Vercel build step (`npm run build`) that expands the premium browser assets before publishing the static output. The live deployment is on Vercel. GitHub automatic deployments are not connected yet; connect the GitHub Login Connection in Vercel and link this repository to enable deployment on future pushes.
+The repository includes `vercel.json`, `api/index.js`, and a Vercel build step (`npm run build`) that expands the premium browser assets before publishing the static output. The latest production deployment includes the premium glassmorphism styling and refreshed dashboard. Git-based automatic deployments are not connected yet; link the GitHub repository in Vercel to enable deployment on future pushes.
 
 ## Important demo limitations
 - Payments are simulated; there is no payment gateway integration.
