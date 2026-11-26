@@ -80,9 +80,14 @@ function go(route) {
 
 function drawNav() {
   const current = location.hash.slice(2) || 'flights';
-  const links = [['flights', 'Flights'], ['hotels', 'Hotels']];
-  if (meta.user) links.push(['wishlist', 'Wishlist'], ['trips', 'My Trips'], ['profile', 'Profile']);
-  links.push(['help', 'Help']);
+  const links = [
+    ['flights', 'Flights'],
+    ['hotels', 'Hotels'],
+    ['wishlist', 'Wishlist'],
+    ['trips', 'My Trips'],
+    ['profile', 'Profile'],
+    ['help', 'Help'],
+  ];
   if (meta.user?.role === 'admin') links.push(['admin', 'Admin']);
   const nodes = links.map(([r, label]) => h('a', { href: `#/${r}`, 'aria-current': r === current ? 'page' : null }, label));
   nodes.push(meta.user
